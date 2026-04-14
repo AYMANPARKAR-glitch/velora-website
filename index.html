@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velora</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* DARK MODE */
+body{
+  font-family:Inter;
+  background:#0b0b0b;
+  color:#f1f5f9;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:1rem 1.5rem;
+  background:#111;
+  box-shadow:0 2px 10px rgba(0,0,0,0.5);
+  position:sticky;top:0;
+}
+nav h2{color:white}
+nav ul{display:flex;gap:1rem;list-style:none}
+nav li{cursor:pointer;color:#ddd}
+nav li:hover{color:#60a5fa}
+
+/* PAGE */
+.page{display:none;padding:2rem 1.5rem}
+.active{display:block}
+
+/* HERO */
+.hero{
+  text-align:center;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb, #7c3aed);
+  color:white;
+  padding:2rem 1.5rem;
+  border-radius:16px;
+  min-height:60vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.hero h1{
+  font-family:'Poppins', sans-serif;
+  font-size:3.5rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.hero p{margin:15px 0;opacity:0.9}
+
+.btn{
+  display:inline-block;
+  padding:10px 20px;
+  background:white;
+  color:black;
+  border-radius:8px;
+  cursor:pointer;
+}
+.btn:hover{background:#ddd}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1rem;
+  margin-top:1rem;
+}
+
+.card{
+  background:#111;
+  color:white;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5);
+  transition:0.3s;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.8);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card div{padding:1rem}
+
+/* DETAIL */
+.detail img{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:1rem;
+}
+
+/* FORM */
+form{
+  max-width:400px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+input,textarea{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #333;
+  background:#111;
+  color:white;
+}
+
+button{
+  padding:10px;
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+}
+
+button:hover{background:#1e40af}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:1rem;
+  background:#000;
+  color:#fff;
+  margin-top:1rem;
+}
+
+/* RESPONSIVE */
+@media(min-width:768px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(min-width:1024px){
+  .grid{
+    grid-template-columns:repeat(3,1fr);
+    max-width:1100px;
+    margin:auto;
+  }
+
+  .hero h1{
+    font-size:4.2rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>Velora</h2>
+  <ul>
+    <li onclick="showPage('home')">Home</li>
+    <li onclick="showPage('work')">Work</li>
+    <li onclick="showPage('about')">About</li>
+    <li onclick="showPage('contact')">Contact</li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Velora</h1>
+    <p>Crafted digital experiences that flow across every screen.</p>
+    <div class="btn" onclick="showPage('work')">Explore Work</div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="page">
+  <h2>Our Work</h2>
+  <div class="grid">
+
+    <div class="card" onclick="showPage('p1')">
+      <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+      <div>Urban Living Space</div>
+    </div>
+
+    <div class="card" onclick="showPage('p2')">
+      <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+      <div>Minimal Workspace Setup</div>
+    </div>
+
+    <div class="card" onclick="showPage('p3')">
+      <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625">
+      <div>Modern Architecture View</div>
+    </div>
+
+    <div class="card" onclick="showPage('p4')">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c">
+      <div>Creative Studio Design</div>
+    </div>
+
+    <div class="card" onclick="showPage('p5')">
+      <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae">
+      <div>Luxury Interior Concept</div>
+    </div>
+
+    <div class="card" onclick="showPage('p6')">
+      <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb">
+      <div>Smart Home Environment</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DETAIL PAGES -->
+<section id="p1" class="page detail">
+  <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+  <h2>Urban Living Space</h2>
+  <p>A modern city lifestyle concept focused on simplicity and comfort.</p>
+  <div class="btn" onclick="showPage('work')">← Back</div>
+</section>
+
+<section id="p2" class="page detail">
+  <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+  <h2>Minimal Workspace Setup</h2>
+  <p>A clean and distraction-free work environment design.</p>
+  <div class="btn" onclick="showPage('work')">← Back</div>
+</section>
+
+<section id="p3" class="page detail">
+  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625">
+  <h2>Modern Architecture View</h2>
+  <p>Exploring contemporary architecture and design balance.</p>
+  <div class="btn" onclick="showPage('work')">← Back</div>
+</section>
+
+<section id="p4" class="page detail">
+  <img src="https://images.unsplash.com/photo-1497366216548-37526070297c">
+  <h2>Creative Studio Design</h2>
+  <p>A vibrant and inspiring creative workspace concept.</p>
+  <div class="btn" onclick="showPage('work')">← Back</div>
+</section>
+
+<section id="p5" class="page detail">
+  <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae">
+  <h2>Luxury Interior Concept</h2>
+  <p>Elegant interior design with premium aesthetics.</p>
+  <div class="btn" onclick="showPage('work')">← Back</div>
+</section>
+
+<section id="p6" class="page detail">
+  <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb">
+  <h2>Smart Home Environment</h2>
+  <p>Technology-driven smart home experience.</p>
+  <div class="btn" onclick="showPage('work')">← Back</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <h2>About Velora</h2>
+
+  <p>
+    Velora is a modern digital experience platform designed to showcase how responsive
+    design principles can be applied to create seamless and adaptive user interfaces.
+    It represents a balance between aesthetics and functionality, ensuring that every
+    element serves both visual and practical purposes. Built using a mobile-first approach,
+    Velora prioritizes performance and usability on smaller screens before scaling up to
+    larger devices. This ensures that users receive a consistent and optimized experience
+    regardless of the device they are using. The layout architecture is based on fluid grid
+    systems and flexible components, allowing content to dynamically adjust without breaking
+    structure. Images scale proportionally, text remains readable, and spacing adapts
+    intelligently across different screen sizes.
+  </p>
+
+  <br>
+
+  <p>
+    Special attention has been given to performance optimization. Images are loaded
+    efficiently, unnecessary elements are minimized, and interactions are designed to be
+    smooth and responsive. These decisions contribute to faster load times and improved
+    Lighthouse performance scores. Velora also emphasizes user interaction and accessibility.
+    Navigation is intuitive, transitions are subtle yet effective, and the overall experience
+    is designed to feel natural and engaging. The interface avoids clutter while still
+    providing meaningful content and interaction points. This project demonstrates how modern
+    web design can be scalable and maintainable, serving as a foundation that can be expanded
+    into larger applications, portfolios, or business websites without requiring major
+    structural changes. Ultimately, Velora is not just a design example — it is a demonstration
+    of how thoughtful layout decisions, responsive techniques, and clean code practices come
+    together to create a polished and professional web experience.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+  <h2>Contact</h2>
+  <form onsubmit="event.preventDefault(); alert('Message sent!')">
+    <input type="text" placeholder="Name" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Message"></textarea>
+    <button>Send</button>
+  </form>
+</section>
+
+<footer>© 2026 Velora</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
